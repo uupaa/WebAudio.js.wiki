@@ -1,4 +1,4 @@
-WMAudioUtil.js は、Audio/WebAudio Utility 関数を提供します。
+WMAudioUtil.js は、Audio と WebAudio に関係した便利な機能を提供します。
 
 ## WMAudioUtil.getAutoPlayFunction
 
