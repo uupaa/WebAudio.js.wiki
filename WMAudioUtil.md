@@ -7,9 +7,6 @@ WMAudioUtil.getAutoPlayFunction(ctx:AudioContext):Function は、引数を取ら
 
 この関数は iOS デバイスの Audio/WebAudio の制限を緩和し、iOS デバイスでも他の環境と同様にサウンドを再生できるようになります。
 
-## iOS デバイスのサウンド再生に関する制限
-- Audio では、ユーザのタッチ(クリック)イベントハンドラ内で audio.load を実行しないとダウンロードが開始しない
-- WebAudio でも同様に、イベントハンドラ内で start() を実行しないと再生が始まらない(音源のダウンロードやデコードは事前に可能)
 
 ```js
 var ctx = window.AudioContext       ? new window.AudioContext()
@@ -70,3 +67,10 @@ function WMAudioUtil_getAutoPlayFunction(ctx) { // @arg AudioContext
     };
 }
 ```
+
+
+## iOS Sound limit
+iOS デバイスにはサウンド再生に関する以下の制限があります
+
+- Audio では、ユーザのタッチ(クリック)イベントハンドラ内で audio.load を実行しないとダウンロードが開始しない
+- WebAudio でも同様に、イベントハンドラ内で start() を実行しないと再生が始まらない(音源のダウンロードやデコードは事前に可能)
