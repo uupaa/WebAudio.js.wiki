@@ -5,7 +5,7 @@ WMAudioUtil.js は、Audio と WebAudio に関係した便利な機能を提供�
 WMAudioUtil.getAutoPlayFunction(ctx:AudioContext):Function は、引数を取らず、戻り値も返さない関数を返します。  
 この関数をアプリのタイトル画面の「進む」ボタンなどの、適当なタッチ(クリック)イベントハンドラ内で実行しておくことで、以後は好きなタイミングでサウンドが再生可能になります。
 
-この関数は iOS デバイスの [Audio/WebAudio の制限](#ios-sound-limit)を緩和し、iOS デバイスでも他の環境と同様にサウンドを再生できるようになります。
+この関数は iOS デバイスの [WebAudio の制限](#ios-sound-limit)を緩和し、iOS デバイスでも他の環境と同様にサウンドを再生できるようになります。
 
 
 
@@ -71,7 +71,7 @@ _loadAndAutoPlay("demo.m4a", true); // Auto play, supports iOS Devices.
 <input type="button" value="enable auto play" onclick="autoPlay()"></input>
 ```
 
-## iOS Sound limit
+## iOS sound limit
 iOS デバイスにはサウンド再生に関する以下の制限があります
 
 - Audio では、ユーザのタッチ(クリック)イベントハンドラ内で audio.load を実行しないとダウンロードが開始しない
