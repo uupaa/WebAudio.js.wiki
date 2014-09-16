@@ -2,9 +2,14 @@ WMAudioUtil.js は、Audio/WebAudio Utility 関数を提供します。
 
 ## WMAudioUtil.getAutoPlayFunction
 
-WMAudioUtil.getAutoPlayFunction(ctx:AudioContext):Function は、iOSデバイスのタッチ/クリックイベントハンドラ内で呼び出す関数を返します。
+WMAudioUtil.getAutoPlayFunction(ctx:AudioContext):Function は、引数を取らず、戻り値も返さない関数を返します。  
+この関数をアプリのタイトル画面の「進む」ボタンなどの、適当なタッチ(クリック)イベントハンドラ内で実行しておくことで、以後は好きなタイミングでサウンドが再生可能になります。
 
-iOS で WebAudio を利用する際は、ユーザのタッチ/クリックイベント起因の処理内で start() を行わなければ音が鳴らないというiOSの制限がありますが、getAutoPlayFunction が返す関数を使用すると、この制限を緩和し、iOSとAndroid デバイスの差を縮めることができます。
+この関数は iOS デバイスの Audio/WebAudio の制限を緩和し、iOS デバイスでも他の環境と同様にサウンドを再生できるようになります。
+
+## iOS デバイスのサウンド再生に関する制限
+- Audio では、ユーザのタッチ(クリック)イベントハンドラ内で audio.load を実行しないとダウンロードが開始しない
+- WebAudio でも同様に、イベントハンドラ内で start() を実行しないと再生が始まらない(音源のダウンロードやデコードは事前に可能)
 
 ```js
 var ctx = window.AudioContext       ? new window.AudioContext()
