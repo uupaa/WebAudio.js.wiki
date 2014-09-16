@@ -8,7 +8,38 @@ WMAudioUtil.getAutoPlayFunction(ctx:AudioContext):Function は、引数を取ら
 この関数は iOS デバイスの [Audio/WebAudio の制限](#ios-sound-limit)を緩和し、iOS デバイスでも他の環境と同様にサウンドを再生できるようになります。
 
 
+
+
 ```js
+// source code
+var SILENT_M4A = [
+    0,0,0,24,102,116,121,112,77,52,65,32,0,0,2,0,105,115,111,109,105,115,111, ... ];
+
+function WMAudioUtil_getAutoPlayFunction(ctx) { // @arg AudioContext
+                                                // @ret Function
+//{@dev
+    $valid($type(ctx, "AudioContext|webkitAudioContext"), WMAudioUtil_getAutoPlayFunction, "ctx");
+//}@dev
+
+    var source = ctx["createBufferSource"]();
+
+    ctx["decodeAudioData"](new Uint8Array(SILENT_M4A).buffer, function(buffer) {
+        source.buffer = buffer;
+    });
+    return function() {
+        if (source) {
+            source["start"](0);
+            source["stop"](0);
+          //source.buffer = null; -> throw
+            source = null;
+        }
+    };
+}
+```
+
+
+```js
+// demo
 var ctx = window.AudioContext       ? new window.AudioContext()
         : window.webkitAudioContext ? new window.webkitAudioContext() : null;
 var autoPlay = WMAudioUtil.getAutoPlayFunction(ctx);
@@ -39,35 +70,6 @@ _loadAndAutoPlay("demo.m4a", true); // Auto play, supports iOS Devices.
 
 <input type="button" value="enable auto play" onclick="autoPlay()"></input>
 ```
-
-
-
-```js
-var SILENT_M4A = [
-    0,0,0,24,102,116,121,112,77,52,65,32,0,0,2,0,105,115,111,109,105,115,111, ... ];
-
-function WMAudioUtil_getAutoPlayFunction(ctx) { // @arg AudioContext
-                                                // @ret Function
-//{@dev
-    $valid($type(ctx, "AudioContext|webkitAudioContext"), WMAudioUtil_getAutoPlayFunction, "ctx");
-//}@dev
-
-    var source = ctx["createBufferSource"]();
-
-    ctx["decodeAudioData"](new Uint8Array(SILENT_M4A).buffer, function(buffer) {
-        source.buffer = buffer;
-    });
-    return function() {
-        if (source) {
-            source["start"](0);
-            source["stop"](0);
-          //source.buffer = null; -> throw
-            source = null;
-        }
-    };
-}
-```
-
 
 ## iOS Sound limit
 iOS デバイスにはサウンド再生に関する以下の制限があります
