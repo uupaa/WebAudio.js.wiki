@@ -8,7 +8,7 @@ If you want [publish to global namespace](https://github.com/uupaa/WebModule/wik
 
 ## API
 
-- [WebAudio.getContext](webaudiogetcontext)()
+- [WebAudio.getContext](#webaudiogetcontext)()
 
 ## WebAudio.getContext
 `WebAudio.getContext():AudioContext` は、iOS の制限を解除した状態の、AudioContext を返します。
