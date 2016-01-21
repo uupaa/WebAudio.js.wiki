@@ -1,4 +1,4 @@
-WebAudio.js を使うと、iOS デバイスの [WebAudio の制限](#ios-sound-limit)を緩和し、PC, Mobile (iOS / Android) でサウンドの再生部分を共通化できます。
+WebAudio.js は iOS デバイスの [WebAudio の制限](#ios-sound-limit)を緩和し、PC, Mobile (iOS / Android) でサウンドの再生部分を共通化できます。
 
 ```js
 var audioContext = WebAudio.getContext();
