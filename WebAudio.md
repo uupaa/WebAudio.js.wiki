@@ -44,10 +44,11 @@ iOS のサウンド再生の制限を解除した状態の AudioContext を取�
 
 `WebAudio.getContext():AudioContext|null` は、AudioContext または null を返します。
 
-```js
-WebAudio.init(function(audioContext) {
-    playDemoSound( WebAudio.getContext() );
+`WebAudio.ready` が false なら null を返します。
 
+```js
+WebAudio.init(function() {
+    WebAudio.getContext(); // -> AudioContext of null
 });
 ```
 
