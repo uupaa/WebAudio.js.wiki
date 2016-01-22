@@ -38,7 +38,7 @@ iOS のサウンド再生の制限を解除した状態の AudioContext を取�
 
 `WebAudio.ready:Boolean` は、AudioContext が利用可能な状態で true を返します。
 
-`WebAudio.init()` 実行前は false になります。
+[WebAudio.init](#webaudioinit)() 実行前は false になります。
 
 ## WebAudio.getContext
 
