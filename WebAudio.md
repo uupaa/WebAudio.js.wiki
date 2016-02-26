@@ -16,14 +16,14 @@ If you want [publish to global namespace](https://github.com/uupaa/WebModule/wik
 
 `WebAudio.init(callback:Function, touchTargetNode:Node = document.body):void` は必要な初期化を行い AudioContext が利用可能な状態になると callback します。
 
-**callback** は `callback(audioContext:AudioContext|null):void` の形で呼び出します。
+**callback** は `callback(playableAudioContext:AudioContext|null):void` の形で呼び出します。
 
 iOS では画面がタッチされた後に callback します。それ以外の環境ではすぐに callback します。
 
 ```js
-WebAudio.init(function(audioContext) {
+WebAudio.init(function(playableAudioContext) {
     if (WebAudio.ready) {
-        playDemoSound( audioContext );
+        playDemoSound( playableAudioContext );
     }
 }, document.body);
 ```
@@ -48,7 +48,8 @@ iOS のサウンド再生の制限を解除した状態の AudioContext を取�
 
 ```js
 WebAudio.init(function() {
-    WebAudio.getContext(); // -> AudioContext of null
+    WebAudio.getContext(); // -> playable AudioContext of null
 });
 ```
+
 
